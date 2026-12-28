@@ -1,0 +1,38 @@
+:root{--bg:#171512;--bg2:#10261d;--or:#d4af37;--texte:#f5efe2;--doux:#cfc7b4;--carte:#221f19;--ligne:#3a352a}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--texte);
+ font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.55}
+a{color:var(--or)}
+header,main,footer{max-width:1080px;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2.5rem)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.15}
+h1{font-size:clamp(1.9rem,6vw,3rem);margin:.4rem 0}
+h2{font-size:clamp(1.3rem,4vw,1.8rem);margin:.4rem 0 .8rem}
+.surtitre{letter-spacing:.28em;text-transform:uppercase;color:var(--or);font-size:.75rem}
+.intro{font-size:1.08rem;color:var(--doux);max-width:44rem}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start}
+.carte{background:var(--carte);border:1px solid var(--ligne);border-radius:18px;padding:1rem;margin-bottom:1.2rem}
+label{display:block;margin:.7rem 0;font-size:.95rem;color:var(--doux)}
+input,select{display:block;width:100%;margin-top:.3rem;padding:.6rem;border-radius:10px;
+ border:1px solid var(--ligne);background:#14120f;color:var(--texte);font:inherit}
+input[type=color]{height:2.6rem;padding:.2rem}
+.ligne{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;text-decoration:none;
+ font-weight:600;border:1px solid var(--or);background:transparent;font:inherit;cursor:pointer;text-align:center}
+.btn.plein{background:var(--or);color:#171512;width:100%}
+.btn.vide{color:var(--or)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
+.etat{color:var(--doux);font-size:.92rem}
+progress{width:100%;height:1rem}
+.scene{background:radial-gradient(120% 90% at 50% 18%,#2c2820,#171512 70%);
+ border:1px solid var(--ligne);border-radius:18px;overflow:hidden;margin-bottom:1.2rem}
+.scene img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;background:#171512}
+.scene canvas{width:100%;height:auto;display:block;background:#171512}
+.consigne{text-align:center;color:var(--doux);font-size:.9rem;padding:.5rem}
+video{width:100%;max-height:70vh;background:#000;border-radius:14px;border:1px solid var(--ligne)}
+footer{color:var(--doux);font-size:.92rem;border-top:1px solid var(--ligne);margin-top:2rem}
+@media (max-width:700px){
+ .grille{grid-template-columns:1fr}
+ .ligne{grid-template-columns:1fr 1fr}
+ .actions .btn{flex:1 1 100%}
+}
