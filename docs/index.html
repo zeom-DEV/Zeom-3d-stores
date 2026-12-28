@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'none'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Générez gratuitement une vidéo produit 3D dans votre navigateur, sans compte et sans envoi de vos données. Fork de Saql (Python Arabic, MIT).">
+<title>Vidéo produit 3D gratuite — générateur IA Box</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+ <p class="surtitre">IA Box · gratuit · sans compte</p>
+ <h1>Votre vidéo produit 3D, générée gratuitement ici</h1>
+ <p class="intro">Choisissez le modèle, écrivez votre marque et votre prix,
+ puis cliquez <strong>Générer ma vidéo</strong>. La vidéo est créée
+ <strong>dans votre navigateur, sur votre appareil</strong> : rien n'est
+ envoyé à un serveur, aucun compte, aucun crédit.</p>
+</header>
+
+<main>
+ <section class="grille" aria-label="Générateur de vidéo produit">
+  <div class="carte">
+   <h2>1. Personnalisez</h2>
+   <label>Modèle de produit
+    <select id="modele">
+     <option value="lampe">Lampe 3D (modèle de démonstration)</option>
+    </select>
+   </label>
+   <label>Votre marque (24 caractères max)
+    <input id="marque" type="text" maxlength="24" value="MA MARQUE" autocomplete="off">
+   </label>
+   <label>Titre du produit (40 max)
+    <input id="titre" type="text" maxlength="40" value="Lampe 3D, tournez-la dans tous les sens" autocomplete="off">
+   </label>
+   <label>Argument (48 max)
+    <input id="argument" type="text" maxlength="48" value="360° · palettes or brillantes" autocomplete="off">
+   </label>
+   <label>Prix affiché (16 max)
+    <input id="prix" type="text" maxlength="16" value="249 DT" autocomplete="off">
+   </label>
+   <div class="ligne">
+    <label>Couleur de départ
+     <input id="couleur1" type="color" value="#e9dcc0">
+    </label>
+    <label>Couleur d'arrivée
+     <input id="couleur2" type="color" value="#1e4d3b">
+    </label>
+   </div>
+   <div class="ligne">
+    <label>Format
+     <select id="format">
+      <option value="vertical" selected>Vertical 720×1280 (réseaux)</option>
+      <option value="carre">Carré 720×720</option>
+      <option value="horizontal">Horizontal 1280×720</option>
+     </select>
+    </label>
+    <label>Durée
+     <select id="duree">
+      <option value="4">4 secondes</option>
+      <option value="6" selected>6 secondes</option>
+      <option value="8">8 secondes</option>
+     </select>
+    </label>
+   </div>
+   <button class="btn plein" id="generer" type="button">Générer ma vidéo</button>
+   <p class="etat" id="etat" role="status" aria-live="polite">
+    Le modèle 3D (environ 0,9 Mo) ne se charge qu'au premier clic, pour
+    garder la page rapide.</p>
+   <progress id="progression" max="100" value="0" hidden></progress>
+  </div>
+
+  <div>
+   <div class="scene">
+    <img id="poster" src="assets/poster.jpg" alt="Lampe 3D de démonstration" width="640" height="640" loading="lazy">
+    <canvas id="apercu" hidden></canvas>
+    <div class="consigne">Aperçu en direct pendant la génération</div>
+   </div>
+   <div class="carte" id="resultat" hidden>
+    <h2>2. Votre vidéo</h2>
+    <video id="video-resultat" controls playsinline></video>
+    <p class="etat" id="infos-resultat"></p>
+    <a class="btn plein" id="telecharger" download="video-produit.webm">Télécharger la vidéo</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="carte">
+  <h2>Votre produit exact n'est pas dans les modèles ?</h2>
+  <p>Le générateur gratuit utilise des modèles 3D déjà créés. Pour modéliser
+  <strong>votre produit réel</strong> en 3D et produire sa vidéo sur mesure,
+  c'est un service de Moez (IA Box) : écrivez-moi avec une photo du produit.</p>
+  <a class="btn vide" href="mailto:contact@moezthabet.com?subject=Vid%C3%A9o%20produit%203D%20sur%20mesure">Demander mon produit en 3D</a>
+ </section>
+
+ <section>
+  <h2>Exemple de vidéo générée</h2>
+  <video controls preload="none" poster="assets/video-poster.jpg" src="assets/video-exemple.mp4"></video>
+  <p class="etat">Exemple rendu par notre script Python (8 s, 1080×1920).
+  Le générateur ci-dessus produit une vidéo 720p directement dans le
+  navigateur, en temps réel.</p>
+ </section>
+
+ <section>
+  <h2>Comment ça marche, et limites honnêtes</h2>
+  <ul>
+   <li>Tout se passe sur votre appareil : vos textes ne quittent jamais
+   votre navigateur. Aucun compte, aucun suivi, aucune collecte.</li>
+   <li>Pour protéger votre téléphone : durée limitée à 8 s, résolution
+   720p, une seule génération à la fois, courte pause entre deux vidéos.</li>
+   <li>Le fichier produit est au format WebM (accepté par la plupart des
+   réseaux et lecteurs). Pour un MP4 1080×1920, le script Python du dépôt
+   rend image par image, plus lentement.</li>
+   <li>Pas de voix ni de musique : ajoutez-les dans votre éditeur vidéo.</li>
+   <li>Un navigateur récent avec WebGL 2 est nécessaire. Si la génération
+   échoue sur votre appareil, le message vous le dira plainement.</li>
+  </ul>
+  <div class="actions">
+   <a class="btn vide" href="telechargements/make_product_video.py" download>Script Python (MP4 1080p)</a>
+   <a class="btn vide" href="telechargements/config.example.json" download>Configuration exemple</a>
+  </div>
+ </section>
+</main>
+
+<footer>
+ Basé sur <a href="https://github.com/Pythonation/saql-3d-stores">Saql de
+ Pythonation (Python Arabic)</a>, licence MIT — fork IA Box / zeom-DEV.
+ Produit et prix de démonstration fictifs, aucun paiement sur ce site.
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
